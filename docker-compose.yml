@@ -1,0 +1,24 @@
+# Basic docker-compose file to run Kanboard with Sqlite
+name: kanboard
+services:
+  app:
+    image: kanboard/kanboard:latest
+    container_name: kanboard
+    restart: always
+    ports:
+     - "8091:80"
+    # - "443:443"
+    volumes:
+     - data:/var/www/app/data
+     - certs:/etc/nginx/ssl
+
+    # Change name of your plugin here:
+     - ./plugins/HelloWorld:/var/www/app/plugins/HelloWorld:ro
+    # note that it's a readonly share, to prevent Kanboard's container from chowning the files and folders
+    # (which makes them uneditable by you)
+
+volumes:
+  data:
+    driver: local
+  certs:
+    driver: local
