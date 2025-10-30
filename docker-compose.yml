@@ -12,10 +12,9 @@ services:
      - data:/var/www/app/data
      - certs:/etc/nginx/ssl
 
-    # Change name of your plugin here:
-     - ./plugins/HelloWorld:/var/www/app/plugins/HelloWorld:ro
-    # note that it's a readonly share, to prevent Kanboard's container from chowning the files and folders
-    # (which makes them uneditable by you)
+    # Map plugins folder. Note this uses a readonly share, to prevent Kanboard's container from
+    # chowning the files and folders (which makes them uneditable by you)
+     - ./plugins:/var/www/app/plugins:ro
 
 volumes:
   data:

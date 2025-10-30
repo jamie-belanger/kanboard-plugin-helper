@@ -9,6 +9,12 @@ class Plugin extends Base
     /** Executed when the plugin is loaded */
     public function initialize()
     {
+        // Inject a custom section into the dashboard by overriding the dashboard template
+        // The first argument is the original Kanboard template name to override,
+        // the second argument is the path to the plugin template file.
+        //$this->template->setTemplateOverride('dashboard/dashboard', 'plugins/HelloWorld/Template/dashboard/section.php');
+
+        $this->template->hook->attach('template:dashboard:sidebar', 'HelloWorld:dashboard/section');
     }
 
     /** Specifies the Kanboard version compatible with the plugin. I'm not 100% sure what to put here, so I just put in the latest release */
